@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Gaming World</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#080b16;
+  color:white;
+  line-height:1.6;
+}
+
+header{
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px 20px;
+  background:
+    radial-gradient(circle at top,#263b78 0,#10162d 40%,#080b16 75%);
+}
+
+.hero{
+  max-width:850px;
+}
+
+.logo{
+  font-size:18px;
+  font-weight:bold;
+  letter-spacing:3px;
+  color:#7ee7ff;
+  margin-bottom:20px;
+}
+
+h1{
+  font-size:clamp(45px,10vw,85px);
+  line-height:1;
+  margin-bottom:20px;
+}
+
+h1 span{
+  color:#7ee7ff;
+}
+
+.hero p{
+  color:#c7cce0;
+  font-size:18px;
+  margin-bottom:30px;
+}
+
+.btn{
+  display:inline-block;
+  padding:14px 28px;
+  border:0;
+  border-radius:12px;
+  background:#7ee7ff;
+  color:#07101a;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  font-size:16px;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px #7ee7ff55;
+}
+
+section{
+  padding:70px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.title{
+  text-align:center;
+  font-size:38px;
+  margin-bottom:40px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#11172a;
+  border:1px solid #283352;
+  border-radius:18px;
+  padding:25px;
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  border-color:#7ee7ff;
+}
+
+.icon{
+  font-size:45px;
+  margin-bottom:12px;
+}
+
+.card h3{
+  margin-bottom:8px;
+}
+
+.card p{
+  color:#aeb5cb;
+}
+
+.game{
+  text-align:center;
+  background:#10162a;
+  border:1px solid #283352;
+  border-radius:22px;
+  padding:40px 20px;
+}
+
+.score{
+  font-size:28px;
+  margin:20px 0;
+}
+
+#gameButton{
+  font-size:20px;
+  padding:18px 35px;
+}
+
+footer{
+  text-align:center;
+  padding:35px 20px;
+  color:#8991aa;
+  border-top:1px solid #202940;
+}
+
+@media(max-width:600px){
+  section{
+    padding:50px 15px;
+  }
+
+  .title{
+    font-size:30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="hero">
+    <div class="logo">🎮 MY GAMING WORLD</div>
+
+    <h1>ENTER THE <span>GAME</span></h1>
+
+    <p>
+      Welcome to My Gaming World — your place for games,
+      challenges and fun.
+    </p>
+
+    <a href="#games" class="btn">EXPLORE GAMES</a>
+  </div>
+</header>
+
+<section id="games">
+
+  <h2 class="title">🎮 Gaming Zone</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">⚔️</div>
+      <h3>Action Games</h3>
+      <p>Fast challenges and exciting gameplay.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏎️</div>
+      <h3>Racing</h3>
+      <p>Race, compete and try to become number one.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧩</div>
+      <h3>Brain Games</h3>
+      <p>Test your speed, memory and skills.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <h2 class="title">🏆 Mini Challenge</h2>
+
+  <div class="game">
+
+    <h2>Click Challenge</h2>
+
+    <p>How many points can you score?</p>
+
+    <div class="score">
+      Score: <strong id="score">0</strong>
+    </div>
+
+    <button class="btn" id="gameButton">
+      🎮 CLICK ME
+    </button>
+
+    <br><br>
+
+    <button class="btn" onclick="resetGame()">
+      🔄 Reset Game
+    </button>
+
+  </div>
+
+</section>
+
+<section>
+
+  <h2 class="title">🚀 About Gaming World</h2>
+
+  <div class="card">
+    <p>
+      My Gaming World is a fun gaming website created for
+      gamers who love challenges, competition and entertainment.
+      More games and features can be added in the future.
+    </p>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 My Gaming World • Made for Gamers 🎮
+</footer>
+
+<script>
+let score = 0;
+
+const scoreText = document.getElementById("score");
+const gameButton = document.getElementById("gameButton");
+
+gameButton.addEventListener("click", function(){
+
+  score++;
+
+  scoreText.textContent = score;
+
+  if(score === 10){
+    alert("🔥 Amazing! You reached 10 points!");
+  }
+
+});
+
+function resetGame(){
+
+  score = 0;
+
+  scoreText.textContent = score;
+
+}
+</script>
+
+</body>
+</html>
